@@ -1,0 +1,43 @@
+﻿# Analysis plan (written before the final runs)
+
+Date written: 2026-11-30. This file is committed before any test-set run, so the commit date proves it was fixed in advance.
+
+## Data
+- Benchmark v2: 45 tasks, frozen after the fixes to t31, t12, t29, t32, t43.
+- Dev set: 15 tasks (3 per type). Test set: 30 tasks. Split in analysis/audit/tasks_audit.csv, fixed seed.
+- Prompts and the answer extractor are built on the dev set only. The test set is never used for tuning.
+
+## Systems
+- Arm A (same model, framework effect): LangGraph, CrewAI, AutoGen, same model, same prompt.
+- Arm B (vendor-native, if run): reported separately, never ranked against Arm A.
+- Conditions: baseline, ARW; old prompt and prompt v2 (PROMPT_VERSION=v2).
+- 10 repeats per task, fresh state every repeat.
+
+## Primary outcome
+- Pass rate per task, scored by the frozen checker (Eq. 1).
+- Unit of analysis: the task, not the run.
+
+## Primary comparisons (fixed in advance)
+1. ARW vs baseline, per framework, test set only.
+2. Prompt v2 vs old prompt, per framework, test set only.
+
+## Method
+- Paired difference in per-task pass rate.
+- Bootstrap 95% CI (10,000 resamples) and sign-flip test, seed 12345.
+- Holm correction across frameworks within each comparison.
+- Effect sizes in percentage points with intervals. No claim of "best" unless the CI of the difference excludes 0.
+
+## Secondary (labelled exploratory)
+- Old scoring rule vs Eq. 1.
+- Per task type results.
+- Yes/no tasks (t06, t07, t27) reported separately because chance is 50%.
+- Tasks that state the answer in the instruction (t13, t39, t41, t43 to t47) reported separately.
+- Retry attribution: runs with arw_retries > 0, how many then passed, how many used fallback.
+
+## Power
+- With 45 tasks, power to detect a true +5 pp effect is about 40 to 50%, and +10 pp about 80 to 90%. With 30 test tasks it is lower. Non-significant results are reported as inconclusive, not as "no effect".
+
+## Rules
+- No run is dropped after seeing its result. Crashes and timeouts count as failures.
+- All variants tried are reported, not only the best one.
+- Any change to this plan after the first test run is listed with its date and reason.
