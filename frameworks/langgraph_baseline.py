@@ -1,3 +1,4 @@
+from frameworks.shared_prompt_v2 import SHARED_PROMPT_V2, USE_V2, get_prompt
 import sys
 import os
 import time
@@ -146,7 +147,7 @@ def run_task(task_path: str) -> dict:
         result = agent.invoke(
             {
                 "messages": [
-                    SystemMessage(content=SYSTEM_PROMPT),
+                    SystemMessage(content=get_prompt(SYSTEM_PROMPT)),
                     ("human", task["instruction"]),
                 ]
             },
