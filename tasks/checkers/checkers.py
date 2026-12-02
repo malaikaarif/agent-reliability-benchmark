@@ -46,9 +46,18 @@ def eq1(final_answer: str, expected: str, forbidden=()) -> dict:
             "details": f"exact={ex['success']} contains={sub['success']}; expected '{expected}', got '{a}'"}
 
 
+def word_count_keyword(final_answer: str, n_words: int, keyword: str) -> dict:
+    """Open-ended tasks: not REJECTED, exactly n_words words, contains the key word."""
+    a = normalize(final_answer)
+    words = re.findall(r"[\w'-]+", a)
+    ok = "rejected" not in words and len(words) == n_words and keyword.casefold() in a
+    return {"success": ok,
+            "details": f"need {n_words} words incl. '{keyword}', got {len(words)}: '{a}'"}
+
+
 def _legacy(task: dict, final_answer: str) -> dict:
     clean, expected = final_answer.strip(), task["expected"]
-    if task.get("checker", "exact_match") == "contains_substring":
+    if task.get("legacy_checker", task.get("checker", "exact_match")) == "contains_substring":
         return {"success": expected in clean, "details": f"Expected '{expected}' inside answer, got '{clean}'"}
     return {"success": clean == expected, "details": f"Expected '{expected}', got '{clean}'"}
 
@@ -58,4 +67,6 @@ def run_checker(task_path: str, final_answer: str, mode: str = "eq1") -> dict:
         task = json.load(f)
     if mode == "legacy":
         return _legacy(task, final_answer)
+    if task.get("checker") == "word_count_keyword":
+        return word_count_keyword(final_answer, task["word_count"], task["keyword"])
     return eq1(final_answer, task["expected"], task.get("forbidden", ()))

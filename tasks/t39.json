@@ -2,10 +2,10 @@
   "id": "t39",
   "type": "team",
   "length": "short",
-  "instruction": "Writer Agent: Write exactly 'Hello World'. Reviewer Agent: Confirm it is exactly 'Hello World'. Return only the final confirmed text.",
+  "instruction": "Writer Agent: Read 'grades.csv' and write the name of the student with the highest math score. Reviewer Agent: Check the name against the file. Return only the final confirmed name.",
   "tools": [
     "fake_file_reader"
   ],
-  "expected": "Hello World",
+    "expected": "Hina",
   "checker": "exact_match"
 }
