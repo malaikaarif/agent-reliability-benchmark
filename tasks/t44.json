@@ -2,7 +2,7 @@
   "id": "t44",
   "type": "team",
   "length": "medium",
-  "instruction": "Writer Agent: Calculate 100 plus 200. Reviewer Agent: Verify the answer is 300. If correct, return '300'. If wrong, return 'REJECTED'. Return only the final result.",
+  "instruction": "Writer Agent: Use fake_calculator to compute 100 plus 200. Reviewer Agent: Recompute the sum with fake_calculator and compare it with the Writer's result. If they match, return the result. If not, return 'REJECTED'. Return only the final result.",
   "tools": [
     "fake_calculator"
   ],
