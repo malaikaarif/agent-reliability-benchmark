@@ -1,6 +1,6 @@
 ﻿# Analysis plan (written before the final runs)
 
-Date written: 2026-11-30. This file is committed before any test-set run, so the commit date proves it was fixed in advance.
+Date written: 2026-12-02. This file is committed before any test-set run, so the commit date proves it was fixed in advance.
 
 ## Data
 - Benchmark v2: 45 tasks, frozen after the fixes to t31, t12, t29, t32, t43.
@@ -41,3 +41,8 @@ Date written: 2026-11-30. This file is committed before any test-set run, so the
 - No run is dropped after seeing its result. Crashes and timeouts count as failures.
 - All variants tried are reported, not only the best one.
 - Any change to this plan after the first test run is listed with its date and reason.
+
+## Logging rules (added 2026-12-02, before any test run)
+- Logs for each prompt version go in separate folders (old / v2).
+- Every repeat starts from fresh state. Each log records session ID, repeat number, full trace (all tool calls and outputs), model name, and package versions.
+- Runs made with the August environment are not mixed with runs made with the current requirements.txt.
