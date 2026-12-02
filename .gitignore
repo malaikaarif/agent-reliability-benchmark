@@ -6,3 +6,4 @@ venv/
 *.db
 .DS_Store
 logs/*.json
+runs_*.csv
