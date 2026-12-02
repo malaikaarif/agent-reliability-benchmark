@@ -46,3 +46,9 @@ Date written: 2026-12-02. This file is committed before any test-set run, so the
 - Logs for each prompt version go in separate folders (old / v2).
 - Every repeat starts from fresh state. Each log records session ID, repeat number, full trace (all tool calls and outputs), model name, and package versions.
 - Runs made with the August environment are not mixed with runs made with the current requirements.txt.
+
+## Amendment (2026-12-02, before any test run)
+- Compute: one run takes about 2.5 min on the local laptop, so 10 repeats per task is not feasible. Final test runs use 3 repeats per task; the dev set uses 2.
+- Timeout: 180 s per run, identical for every system and prompt. A timeout counts as a failure and is also reported separately (status: timeout in the log).
+- Dev runs are stored outside logs/ and are never pooled with baseline or test runs.
+- Dev results are used only to find broken behaviour in prompt v2, not for significance tests.
