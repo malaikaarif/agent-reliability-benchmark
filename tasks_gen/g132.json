@@ -1,0 +1,18 @@
+{
+  "id": "g132",
+  "type": "web_search",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_search to find the population of Jorville. Step 2: Use fake_search to find the population of Ravpur. Step 3: Return only the population, exactly as the search result gives it, of the larger city.",
+  "tools": [
+    "fake_search"
+  ],
+  "expected": "6 million",
+  "checker": "exact_match",
+  "meta": {
+    "family": "compare_population",
+    "cities": [
+      "Jorville",
+      "Ravpur"
+    ]
+  }
+}

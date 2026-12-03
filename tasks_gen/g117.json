@@ -1,0 +1,15 @@
+{
+  "id": "g117",
+  "type": "web_search",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_search to find the population of Dargarh. Step 2: Return only the population exactly as the search result gives it.",
+  "tools": [
+    "fake_search"
+  ],
+  "expected": "21 million",
+  "checker": "exact_match",
+  "meta": {
+    "family": "population",
+    "city": "Dargarh"
+  }
+}
