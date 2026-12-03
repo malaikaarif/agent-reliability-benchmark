@@ -52,3 +52,11 @@ Date written: 2026-12-02. This file is committed before any test-set run, so the
 - Timeout: 180 s per run, identical for every system and prompt. A timeout counts as a failure and is also reported separately (status: timeout in the log).
 - Dev runs are stored outside logs/ and are never pooled with baseline or test runs.
 - Dev results are used only to find broken behaviour in prompt v2, not for significance tests.
+
+## Amendment 2 (2026-12-04, before any test run)
+- Benchmark v2 is the git tag benchmark-v2. It changes t31 (expected PK05X9), t12, t13, t29, t32, t39, t40, t41, t42, t43, t44, t45, t46, t47. t40 and t42 use the word_count_keyword checker. The old scoring stays available as mode legacy.
+- Run order: conditions are interleaved task by task (not all baseline, then all ARW), on one machine with other apps closed. time_taken is logged for every run, and timeouts are written as stub logs with status timeout.
+- Logs also store temperature and seed.
+- The analysis of tasks that state the answer in the instruction applies only to benchmark v1 logs, because v2 removed those answers.
+- Exploration disclosure: the benchmark-v1 log analyses (retry attribution, multiverse, aggregation check) used all 45 tasks, including tasks that are in the test set. No prompt or extractor was tuned on them, and none of these analyses uses benchmark-v2 test runs.
+- Still to be added in a further amendment before any test run: number of repeats and the temperature decision, which prompts run on the test set, the pre-registered comparison of the technique, and the power figures for 30 test tasks.
