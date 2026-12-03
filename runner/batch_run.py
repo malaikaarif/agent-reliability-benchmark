@@ -45,6 +45,7 @@ def get_tasks(start=None, end=None):
     return [path for _, path in task_files]
 
 
+    
 def main():
     parser = argparse.ArgumentParser(
         description="Run benchmark tasks across all frameworks."
@@ -85,6 +86,12 @@ def main():
         default=180,
         help="Per-run timeout in seconds (default: 180)",
     )
+    parser.add_argument(
+        "--tasks",
+        nargs="+",
+        default=None,
+        help="Explicit task ids to run, e.g. t05 t06 t13",
+    )
 
     args = parser.parse_args()
 
@@ -95,6 +102,10 @@ def main():
     os.chdir(project_root)
 
     tasks = get_tasks(args.start, args.end)
+    if args.tasks:
+        wanted = set(args.tasks)
+        tasks = [t for t in tasks
+                 if os.path.basename(t).replace(".json", "") in wanted]
 
     if not tasks:
         print("ERROR: No task files found.")
