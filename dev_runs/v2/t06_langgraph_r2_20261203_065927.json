@@ -1,0 +1,15 @@
+{
+  "task_id": "t06",
+  "success": true,
+  "final_answer": "The total value of all stock is 6500 PKR. The remaining budget is 55000 PKR. Since 6500 is less than 55000, the answer is 'YES'.",
+  "checker_details": "",
+  "time_taken": 72.60541558265686,
+  "framework": "langgraph",
+  "repeat": 2,
+  "prompt_version": "v2",
+  "ollama_model": "qwen2.5:7b",
+  "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "arw_retries": 0,
+  "arw_crashed_before_arw": false,
+  "arw_used_fallback": false
+}
