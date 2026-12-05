@@ -2,7 +2,7 @@
   "id": "t45",
   "type": "team",
   "length": "long",
-  "instruction": "Writer Agent: Read 'budget.txt' and extract the remaining budget number. Reviewer Agent: Verify the number is 55000. If correct, return '55000'. If wrong, return 'REJECTED'. Return only the final result.",
+  "instruction": "Writer Agent: Read 'budget.txt' and extract the remaining budget number. Reviewer Agent: Check the number against the text of the file. If it matches, return the number. If not, return 'REJECTED'. Return only the final result.",
   "tools": [
     "fake_file_reader"
   ],

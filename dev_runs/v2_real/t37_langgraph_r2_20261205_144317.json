@@ -1,0 +1,12 @@
+{
+  "task_id": "t37",
+  "success": false,
+  "final_answer": "",
+  "checker_details": "TIMEOUT after 180s",
+  "status": "timeout",
+  "time_taken": 180,
+  "framework": "langgraph",
+  "repeat": 2,
+  "arw_retries": null,
+  "prompt_version": "v2"
+}

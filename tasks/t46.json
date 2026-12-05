@@ -2,7 +2,7 @@
   "id": "t46",
   "type": "team",
   "length": "long",
-  "instruction": "Writer Agent: Use fake_search to find the cheapest flight code. Reviewer Agent: Verify the code is PK18B2. If correct, return 'PK18B2'. If wrong, return 'REJECTED'. Return only the final result.",
+  "instruction": "Writer Agent: Use fake_search to find the cheapest flight code. Reviewer Agent: Run fake_search again and check that the code belongs to the cheapest flight. If correct, return the code. If not, return 'REJECTED'. Return only the final result.",
   "tools": [
     "fake_search"
   ],

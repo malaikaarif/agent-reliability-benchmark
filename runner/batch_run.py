@@ -44,7 +44,29 @@ def get_tasks(start=None, end=None):
 
     return [path for _, path in task_files]
 
-
+def write_timeout_log(task_path, framework, repeat, timeout):
+    import json
+    from datetime import datetime
+    task_name = os.path.basename(task_path).replace(".json", "")
+    log_dir = os.environ.get("LOG_DIR", "logs")
+    os.makedirs(log_dir, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    path = f"{log_dir}/{task_name}_{framework}_r{repeat}_{ts}.json"
+    log = {
+        "task_id": task_name,
+        "success": False,
+        "final_answer": "",
+        "checker_details": f"TIMEOUT after {timeout}s",
+        "status": "timeout",
+        "time_taken": timeout,
+        "framework": framework,
+        "repeat": repeat,
+        "arw_retries": None,
+        "prompt_version": os.environ.get("PROMPT_VERSION", "v1"),
+    }
+    with open(path, "w") as f:
+        json.dump(log, f, indent=2)
+    
 def main():
     parser = argparse.ArgumentParser(
         description="Run benchmark tasks across all frameworks."
@@ -85,6 +107,12 @@ def main():
         default=180,
         help="Per-run timeout in seconds (default: 180)",
     )
+    parser.add_argument(
+        "--tasks",
+        nargs="+",
+        default=None,
+        help="Explicit task ids to run, e.g. t05 t06 t13",
+    )
 
     args = parser.parse_args()
 
@@ -95,6 +123,10 @@ def main():
     os.chdir(project_root)
 
     tasks = get_tasks(args.start, args.end)
+    if args.tasks:
+        wanted = set(args.tasks)
+        tasks = [t for t in tasks
+                 if os.path.basename(t).replace(".json", "") in wanted]
 
     if not tasks:
         print("ERROR: No task files found.")
@@ -154,6 +186,7 @@ def main():
                     result = subprocess.run(command, timeout=args.timeout)
 
                     elapsed = time.time() - start
+                    
 
                     if result.returncode == 0:
                         passed += 1
@@ -174,6 +207,7 @@ def main():
                     crashed += 1
                     timed_out += 1
                     elapsed = time.time() - start
+                    write_timeout_log(task_path, framework, repeat, args.timeout)
                     print(
                         f"[BATCH] TIMEOUT | "
                         f"{task_name} | {framework} | r{repeat} "

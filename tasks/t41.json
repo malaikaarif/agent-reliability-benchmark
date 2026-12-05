@@ -2,10 +2,13 @@
   "id": "t41",
   "type": "team",
   "length": "short",
-  "instruction": "Writer Agent: Write 'AI agents are useful'. Reviewer Agent: Check that the text contains 'AI'. If yes, return the text. If no, return 'REJECTED'. Return only the final result.",
+  "instruction": "Writer Agent: Read 'grades.csv' and write the name of the student with the highest science score. Reviewer Agent: Check the name against the scores in the file. If correct, return the name. If not, return 'REJECTED'. Return only the final result.",
   "tools": [
     "fake_file_reader"
   ],
-  "expected": "AI agents are useful",
-  "checker": "exact_match"
+  "expected": "Ayesha",
+  "checker": "exact_match",
+  "forbidden": [
+    "REJECTED"
+  ]
 }

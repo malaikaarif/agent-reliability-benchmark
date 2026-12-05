@@ -1,3 +1,4 @@
+from frameworks.shared_prompt_v2 import SHARED_PROMPT_V2, USE_V2, get_prompt
 import sys
 import os
 import time
@@ -84,7 +85,7 @@ def run_task(task_path: str) -> dict:
     agent = Agent(
         role="Deterministic Benchmark Executor",
 
-        goal=(
+        goal="Complete the task using the tools provided." if USE_V2 else (
             "Execute benchmark instructions exactly. "
             "Never invent tool results. "
             "Never skip a required tool. "
@@ -93,7 +94,7 @@ def run_task(task_path: str) -> dict:
             "tools as input to later tools."
         ),
 
-        backstory=(
+        backstory="You are an agent that completes tasks using tools." if USE_V2 else (
             "You are a deterministic benchmark agent. "
             "You operate only with the tools provided to you. "
             "The benchmark requires reliable multi-tool execution. "
@@ -152,6 +153,8 @@ CRITICAL RULES:
 10. Return ONLY the final answer requested by the user.
 """
 
+    if USE_V2:
+        task_description = SHARED_PROMPT_V2 + "\n\nTask:\n" + task["instruction"]
     crew_task = Task(
         description=task_description,
 

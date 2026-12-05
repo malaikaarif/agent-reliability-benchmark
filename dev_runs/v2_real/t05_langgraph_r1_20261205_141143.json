@@ -1,0 +1,17 @@
+{
+  "task_id": "t05",
+  "success": true,
+  "final_answer": "237",
+  "checker_details": "",
+  "time_taken": 137.78655886650085,
+  "framework": "langgraph",
+  "repeat": 1,
+  "prompt_version": "v2",
+  "ollama_model": "qwen2.5:7b",
+  "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "adapter_variant": "adapter",
+  "abl_env": {},
+  "arw_retries": 0,
+  "arw_crashed_before_arw": false,
+  "arw_used_fallback": false
+}

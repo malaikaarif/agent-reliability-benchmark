@@ -1,0 +1,17 @@
+{
+  "task_id": "t13",
+  "success": true,
+  "final_answer": "14 million, Japanese Yen",
+  "checker_details": "",
+  "time_taken": 39.59149360656738,
+  "framework": "langgraph",
+  "repeat": 2,
+  "prompt_version": "v2",
+  "ollama_model": "qwen2.5:7b",
+  "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "adapter_variant": "adapter",
+  "abl_env": {},
+  "arw_retries": 0,
+  "arw_crashed_before_arw": false,
+  "arw_used_fallback": false
+}

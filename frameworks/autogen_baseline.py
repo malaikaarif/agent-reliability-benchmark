@@ -1,3 +1,4 @@
+from frameworks.shared_prompt_v2 import SHARED_PROMPT_V2, USE_V2, get_prompt
 import sys
 import os
 import time
@@ -142,7 +143,7 @@ def run_task(task_path: str) -> dict:
                 name="benchmark_agent",
                 model_client=model_client,
                 tools=available_tools,
-                system_message=SYSTEM_PROMPT,
+                system_message=get_prompt(SYSTEM_PROMPT),
                 max_tool_iterations=10,
             )
 
