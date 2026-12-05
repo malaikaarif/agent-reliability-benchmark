@@ -29,7 +29,8 @@ def main():
     log_dir = os.environ.get("LOG_DIR", "logs")
     output_path = f"{log_dir}/{task_name}_{args.framework}_r{args.repeat}_{timestamp}.json"
 
-    adapter_path = f"frameworks/{args.framework}_adapter.py"
+    variant = os.environ.get("ADAPTER_VARIANT", "adapter")
+    adapter_path = f"frameworks/{args.framework}_{variant}.py"
 
     if not os.path.exists(adapter_path):
         print(f"ERROR: Adapter not found: {adapter_path}", file=sys.stderr)
@@ -67,6 +68,8 @@ def main():
                 'prompt_version': os.environ.get('PROMPT_VERSION', 'v1'),
                 'ollama_model': 'qwen2.5:7b',
                 'ollama_digest': get_model_digest(),
+                'adapter_variant': variant,
+                'abl_env': {k: v for k, v in os.environ.items() if k.startswith('ABL_')},
                 # pass through ARW telemetry if present (safe no-op for baseline adapters)
                 'arw_retries': result.get('arw_retries'),
                 'arw_crashed_before_arw': result.get('arw_crashed_before_arw'),
