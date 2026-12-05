@@ -1,0 +1,15 @@
+{
+  "id": "g120",
+  "type": "file_data",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_file_reader to read 'staff_120.csv'. Step 2: Find the employee with the highest salary. Step 3: Return only the employee's name.",
+  "tools": [
+    "fake_file_reader"
+  ],
+  "expected": "Sana",
+  "checker": "exact_match",
+  "meta": {
+    "family": "max_salary",
+    "file": "staff_120.csv"
+  }
+}

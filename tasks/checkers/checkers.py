@@ -69,4 +69,8 @@ def run_checker(task_path: str, final_answer: str, mode: str = "eq1") -> dict:
         return _legacy(task, final_answer)
     if task.get("checker") == "word_count_keyword":
         return word_count_keyword(final_answer, task["word_count"], task["keyword"])
+    if mode == "strict" and task.get("checker") == "exact_match":
+        a = normalize(final_answer).strip("\"'` .")
+        e = normalize(task["expected"]).strip("\"'` .")
+        return {"success": a == e, "details": f"Expected '{e}', got '{a}'"}
     return eq1(final_answer, task["expected"], task.get("forbidden", ()))

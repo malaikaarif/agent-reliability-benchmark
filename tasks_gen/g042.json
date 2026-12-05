@@ -1,0 +1,16 @@
+{
+  "id": "g042",
+  "type": "booking_shopping",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_search to find flights from Tanton. Step 2: Pick the cheapest one. Step 3: Use fake_booking_api to book it. Step 4: Return only the flight code.",
+  "tools": [
+    "fake_search",
+    "fake_booking_api"
+  ],
+  "expected": "G76K9",
+  "checker": "exact_match",
+  "meta": {
+    "family": "book_cheapest",
+    "origin": "Tanton"
+  }
+}

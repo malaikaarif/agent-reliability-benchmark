@@ -1,0 +1,16 @@
+{
+  "id": "g121",
+  "type": "file_data",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_file_reader to read 'staff_121.csv'. Step 2: Count the employees with salary greater than 57500. Step 3: Return only the count.",
+  "tools": [
+    "fake_file_reader"
+  ],
+  "expected": "5",
+  "checker": "exact_match",
+  "meta": {
+    "family": "count_above",
+    "file": "staff_121.csv",
+    "threshold": 57500
+  }
+}

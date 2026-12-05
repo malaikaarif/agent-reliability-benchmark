@@ -1,0 +1,16 @@
+{
+  "id": "g136",
+  "type": "reasoning_math",
+  "length": "medium",
+  "instruction": "Step 1: Use fake_file_reader to read 'staff_136.csv'. Step 2: Use fake_calculator to compute the average age. Step 3: Return only the number.",
+  "tools": [
+    "fake_file_reader",
+    "fake_calculator"
+  ],
+  "expected": "36",
+  "checker": "exact_match",
+  "meta": {
+    "family": "avg_age",
+    "file": "staff_136.csv"
+  }
+}
