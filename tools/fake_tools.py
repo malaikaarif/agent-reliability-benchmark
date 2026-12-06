@@ -70,3 +70,9 @@ if _os.path.exists(_gp):
     FILE_DB.update(_g["FILE_DB"])
     SEARCH_DB.update(_g["SEARCH_DB"])
     BOOKING_DB["flights"].extend(_g["FLIGHTS"])
+    
+from tools.fault_injector import inject_faults
+fake_search = inject_faults(fake_search)
+fake_file_reader = inject_faults(fake_file_reader)
+fake_calculator = inject_faults(fake_calculator)
+fake_booking_api = inject_faults(fake_booking_api)
