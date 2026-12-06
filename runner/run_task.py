@@ -16,6 +16,13 @@ def get_model_digest(name="qwen2.5:7b"):
     except Exception as e:
         return f"unavailable: {e}"
 
+def get_fault_events():
+    try:
+        from tools.fault_injector import get_events
+        return get_events()
+    except Exception:
+        return []
+
 def main():
     parser = argparse.ArgumentParser(description='Run a single benchmark task')
     parser.add_argument('--framework', required=True, help='Framework name')
@@ -70,6 +77,10 @@ def main():
                 'ollama_digest': get_model_digest(),
                 'adapter_variant': variant,
                 'abl_env': {k: v for k, v in os.environ.items() if k.startswith('ABL_')},
+                 'fault_rate': os.environ.get('FAULT_RATE', '0'),
+                'fault_type': os.environ.get('FAULT_TYPE', 'error'),
+                'fault_seed': os.environ.get('FAULT_SEED', '12345'),
+                'faults_injected': get_fault_events(),
                 # pass through ARW telemetry if present (safe no-op for baseline adapters)
                 'arw_retries': result.get('arw_retries'),
                 'arw_crashed_before_arw': result.get('arw_crashed_before_arw'),
