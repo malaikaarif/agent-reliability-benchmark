@@ -233,7 +233,7 @@ CRITICAL RULES:
 
         thread = threading.Thread(target=_run, daemon=True)
         thread.start()
-        thread.join(timeout=90)
+        thread.join(timeout=float(os.environ.get("ABL_KICKOFF_S", "90")))
 
         if thread.is_alive():
             # Abandon it — daemon=True means it can't block process exit.
