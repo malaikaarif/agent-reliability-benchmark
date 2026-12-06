@@ -1,0 +1,6 @@
+fw,cond,runs,crash,empty,fallback,pass,wrong
+autogen,base,1843,0.0,0.4,0.0,58.3,41.3
+crewai,arw,73,0.0,0.0,5.5,49.3,45.2
+crewai,base,332,10.2,0.3,0.0,66.3,23.2
+langgraph,arw,90,0.0,0.0,5.6,66.7,27.8
+langgraph,base,294,0.0,5.4,0.0,66.3,28.2

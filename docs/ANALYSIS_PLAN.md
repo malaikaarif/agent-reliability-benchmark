@@ -68,3 +68,13 @@ Date written: 2026-12-02. This file is committed before any test-set run, so the
 - Split of the generated tasks: benchgen/split.json (seed 4242), 35 dev and 119 test, 5 dev tasks per family. Test ids are never used to tune prompts, extractors or checkers.
 - Scoring: every run is scored with Eq. 1 and with a strict rule (equal to the expected answer after case folding and trimming whitespace, quotes and surrounding punctuation). Both are reported. For generated tasks, strict is the primary rule, because Eq. 1 accepts any answer that contains the expected value.
 - Still to be added before any test run: number of repeats, which prompts run on the test set, the technique comparison.
+
+## Amendment 4 (2026-12-05, before any test run)
+- Timeout: 300 s per run for every framework, prompt and condition (previously 180 s). CrewAI needs 150 to 190 s per run on the current machine, so 180 s censors it, and one limit for all systems avoids a framework-specific confound. A timeout counts as a failure and is also reported separately, together with time_taken. Dev runs already made used 180 s and keep that label.
+- Prompts on the test set: shared prompt v2 for all three frameworks; the old prompt only for LangGraph, as an anchor to the earlier results.
+- Repeats: 2 per task, with repeats as the outer loop (all tasks repeat 1, then all tasks repeat 2), because the dev logs show repeat 1 slower than repeat 2 in 13 of 14 tasks, which suggests caching.
+- Model: qwen2.5:7b only. No hosted-model credits are available, so there are no Claude runs; a second local model is optional.
+- Scoring: strict is primary on generated tasks; Eq. 1 and strict are both reported on the original tasks.
+- CrewAI ablation on t24, t30, t35 and t07, 2 repeats, interleaved, 300 s: A baseline adapter variant, B full adapter, C no LLM timeout, D quiet logging, E zero retries, F kickoff limit 600 s, G no LLM timeout and kickoff limit 600 s. Before it, CrewAI baseline on t35 is run once to compare with the August time of 66 s.
+- Logs store the prompt version, adapter variant, ablation environment, model digest and time_taken; a hash of the system prompt actually sent is being added.
+- Not yet decided: the fault-injection experiment (fault rates, task subset, complexity labels).
