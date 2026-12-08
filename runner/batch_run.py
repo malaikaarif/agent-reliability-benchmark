@@ -96,7 +96,7 @@ def main():
     parser.add_argument(
         "--frameworks",
         nargs="+",
-        choices=FRAMEWORKS,
+        choices=FRAMEWORKS + ["direct"],
         default=FRAMEWORKS,
         help="Frameworks to run",
     )
