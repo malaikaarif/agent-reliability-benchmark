@@ -62,3 +62,17 @@ def fake_booking_api(flight_code: str) -> str:
         if f["code"] == flight_code:
             return f"Booking confirmed for flight {flight_code}. Price: {f['price']} PKR."
     return f"Error: Flight code {flight_code} not found."
+
+import json as _json, os as _os
+_gp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "gen_data.json")
+if _os.path.exists(_gp):
+    _g = _json.load(open(_gp, encoding="utf-8"))
+    FILE_DB.update(_g["FILE_DB"])
+    SEARCH_DB.update(_g["SEARCH_DB"])
+    BOOKING_DB["flights"].extend(_g["FLIGHTS"])
+    
+from tools.fault_injector import inject_faults
+fake_search = inject_faults(fake_search)
+fake_file_reader = inject_faults(fake_file_reader)
+fake_calculator = inject_faults(fake_calculator)
+fake_booking_api = inject_faults(fake_booking_api)

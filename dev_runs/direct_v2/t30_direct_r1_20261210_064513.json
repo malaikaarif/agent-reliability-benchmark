@@ -1,0 +1,12 @@
+{
+  "task_id": "t30",
+  "success": false,
+  "final_answer": "",
+  "checker_details": "TIMEOUT after 300s",
+  "status": "timeout",
+  "time_taken": 300,
+  "framework": "direct",
+  "repeat": 1,
+  "arw_retries": null,
+  "prompt_version": "v2"
+}

@@ -1,3 +1,6 @@
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
+from frameworks.shared_prompt_v2 import SHARED_PROMPT_V2, USE_V2, get_prompt
 import os
 os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
 os.environ["OTEL_SDK_DISABLED"] = "true"
@@ -62,7 +65,7 @@ TOOL_MAP = {
 # use_consistency defaults False here (see run_task below) because CrewAI
 # is by far your slowest framework already; turn it on only if you want
 # the "ARW-full" ablation run for the paper (see note at bottom of file).
-ARW = AdaptiveReliabilityWrapper(config=ARWConfig(max_retries=3))
+ARW = AdaptiveReliabilityWrapper(config=ARWConfig(max_retries=int(os.environ.get("ABL_RETRIES", "3"))))
 
 
 # ============================================================
@@ -88,7 +91,7 @@ def run_task(task_path: str, use_consistency: bool = False) -> dict:
         model="ollama/qwen2.5:7b",
         base_url="http://localhost:11434",
         temperature=0,
-        timeout=60,
+        timeout=(None if os.environ.get("ABL_NO_LLM_TIMEOUT") == "1" else 60),
     )
 
     # --------------------------------------------------------
@@ -98,7 +101,7 @@ def run_task(task_path: str, use_consistency: bool = False) -> dict:
     agent = Agent(
         role="Deterministic Benchmark Executor",
 
-        goal=(
+        goal="Complete the task using the tools provided." if USE_V2 else (
             "Execute benchmark instructions exactly. "
             "Never invent tool results. "
             "Never skip a required tool. "
@@ -107,7 +110,7 @@ def run_task(task_path: str, use_consistency: bool = False) -> dict:
             "tools as input to later tools."
         ),
 
-        backstory=(
+        backstory="You are an agent that completes tasks using tools." if USE_V2 else (
             "You are a deterministic benchmark agent. "
             "You operate only with the tools provided to you. "
             "The benchmark requires reliable multi-tool execution. "
@@ -122,7 +125,7 @@ def run_task(task_path: str, use_consistency: bool = False) -> dict:
 
         tools=available_tools,
 
-        verbose=True,
+        verbose=(os.environ.get("ABL_QUIET") != "1"),
 
         allow_delegation=False,
 
@@ -166,6 +169,8 @@ CRITICAL RULES:
 10. Return ONLY the final answer requested by the user.
 """
 
+    if USE_V2:
+        task_description = SHARED_PROMPT_V2 + "\n\nTask:\n" + task["instruction"]
     crew_task = Task(
         description=task_description,
 
@@ -204,7 +209,7 @@ CRITICAL RULES:
             backstory=agent.backstory,
             llm=llm,
             tools=available_tools,
-            verbose=True,
+            verbose=(os.environ.get("ABL_QUIET") != "1"),
             allow_delegation=False,
             max_iter=15,
             max_retry_limit=2,
@@ -214,7 +219,7 @@ CRITICAL RULES:
             expected_output=crew_task.expected_output,
             agent=fresh_agent,
         )
-        return Crew(agents=[fresh_agent], tasks=[fresh_task], verbose=True)
+        return Crew(agents=[fresh_agent], tasks=[fresh_task], verbose=(os.environ.get("ABL_QUIET") != "1"))
 
     def execute():
         result_box = {}

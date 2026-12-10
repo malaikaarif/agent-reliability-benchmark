@@ -2,7 +2,7 @@
   "id": "t12",
   "type": "web_research",
   "length": "short",
-  "instruction": "Use fake_search to find the currency of Japan. Return only the currency name.",
+  "instruction": "Use fake_search to find the currency of Japan. Return the currency name exactly as the search result gives it.",
   "tools": [
     "fake_search"
   ],

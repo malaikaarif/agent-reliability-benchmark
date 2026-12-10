@@ -1,0 +1,12 @@
+{
+  "task_id": "t23",
+  "success": false,
+  "final_answer": "",
+  "checker_details": "TIMEOUT after 180s",
+  "status": "timeout",
+  "time_taken": 180,
+  "framework": "langgraph",
+  "repeat": 1,
+  "arw_retries": null,
+  "prompt_version": "v1"
+}

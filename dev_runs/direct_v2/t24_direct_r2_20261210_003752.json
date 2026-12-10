@@ -1,0 +1,21 @@
+{
+  "task_id": "t24",
+  "success": true,
+  "final_answer": "Hina",
+  "checker_details": "",
+  "time_taken": 103.608891248703,
+  "framework": "direct",
+  "repeat": 2,
+  "prompt_version": "v2",
+  "ollama_model": "qwen2.5:7b",
+  "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "adapter_variant": "baseline",
+  "abl_env": {},
+  "fault_rate": "0",
+  "fault_type": "error",
+  "fault_seed": "12345",
+  "faults_injected": [],
+  "arw_retries": null,
+  "arw_crashed_before_arw": null,
+  "arw_used_fallback": null
+}

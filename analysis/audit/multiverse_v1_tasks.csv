@@ -1,0 +1,33 @@
+system,scoring,arw_runs,tasks,agg,delta,lo,hi
+langgraph,eq1,all,45 tasks,task-mean,1.7,-4.0,8.3
+langgraph,eq1,all,45 tasks,pooled,2.7,,
+crewai,eq1,all,45 tasks,task-mean,-19.8,-32.3,-8.7
+crewai,eq1,all,45 tasks,pooled,-19.2,,
+langgraph,eq1,all,31 unchanged,task-mean,5.6,-1.8,14.0
+langgraph,eq1,all,31 unchanged,pooled,5.4,,
+crewai,eq1,all,31 unchanged,task-mean,-22.3,-36.8,-9.5
+crewai,eq1,all,31 unchanged,pooled,-19.3,,
+langgraph,eq1,latest 2,45 tasks,task-mean,1.4,-4.2,7.7
+langgraph,eq1,latest 2,45 tasks,pooled,0.3,,
+crewai,eq1,latest 2,45 tasks,task-mean,-19.8,-32.3,-8.7
+crewai,eq1,latest 2,45 tasks,pooled,-21.8,,
+langgraph,eq1,latest 2,31 unchanged,task-mean,5.0,-2.3,13.2
+langgraph,eq1,latest 2,31 unchanged,pooled,2.5,,
+crewai,eq1,latest 2,31 unchanged,task-mean,-22.3,-36.8,-9.5
+crewai,eq1,latest 2,31 unchanged,pooled,-22.4,,
+langgraph,legacy,all,45 tasks,task-mean,2.0,-4.0,8.9
+langgraph,legacy,all,45 tasks,pooled,1.2,,
+crewai,legacy,all,45 tasks,task-mean,-21.2,-34.1,-9.6
+crewai,legacy,all,45 tasks,pooled,-20.5,,
+langgraph,legacy,all,31 unchanged,task-mean,7.1,0.1,15.7
+langgraph,legacy,all,31 unchanged,pooled,6.1,,
+crewai,legacy,all,31 unchanged,task-mean,-24.0,-39.1,-10.6
+crewai,legacy,all,31 unchanged,pooled,-20.8,,
+langgraph,legacy,latest 2,45 tasks,task-mean,2.0,-4.0,8.9
+langgraph,legacy,latest 2,45 tasks,pooled,-2.2,,
+crewai,legacy,latest 2,45 tasks,task-mean,-21.2,-34.1,-9.6
+crewai,legacy,latest 2,45 tasks,pooled,-23.2,,
+langgraph,legacy,latest 2,31 unchanged,task-mean,7.1,0.1,15.7
+langgraph,legacy,latest 2,31 unchanged,pooled,2.0,,
+crewai,legacy,latest 2,31 unchanged,task-mean,-24.0,-39.1,-10.6
+crewai,legacy,latest 2,31 unchanged,pooled,-24.1,,
